@@ -198,13 +198,12 @@
 | 规模 | 137 轮对话、111 次提交、26 个脚本模块、约 1.3 万行代码 |
 | 验证 | 每次改动跑静态检查 + 翻译自测 232 项 + 词频自测 300 项 + 冒烟 32 项，全绿才打包 |
 
-哪些地方是我判断的、哪些是 AI 改的，逐条写在 [AI 协作日志](https://github.com/klskzyh/zotero-english-assistant/blob/main/submission/AI-COLLABORATION-LOG.md) 里，六轮对话的原话逐字引用，AI 犯的错也照实写了。
+哪些地方是我判断的、哪些是 AI 改的，都按轮次整理在协作日志中（正在重写，暂不公开）。
 
 ## 相关链接
 
 - 作品主页与源码：<https://github.com/klskzyh/zotero-english-assistant>
 - 安装文件下载：<https://github.com/klskzyh/zotero-english-assistant/releases/latest>
-- AI 协作日志：<https://github.com/klskzyh/zotero-english-assistant/blob/main/submission/AI-COLLABORATION-LOG.md>
 - 完整介绍视频（18 分钟）：<https://www.bilibili.com/video/BV17isH6sE4E>
 
 ---
@@ -301,7 +300,6 @@ Requires Zotero 7 or newer; developed and tested on Zotero 10.0.6 (Gecko 140).
 
 - Source and issues: <https://github.com/klskzyh/zotero-english-assistant>
 - Full walkthrough video (18 min, Chinese narration): <https://www.bilibili.com/video/BV17isH6sE4E>
-- AI collaboration log: <https://github.com/klskzyh/zotero-english-assistant/blob/main/submission/AI-COLLABORATION-LOG.md>
 
 ## License and credits
 
