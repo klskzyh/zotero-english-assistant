@@ -37,6 +37,7 @@ var SCRIPTS = [
 	'wordfreq/wordfreq.js',
 	'wordfreq/output.js',
 	'wordfreq/source.js',
+	'wordfreq/lookup.js',
 	'wordfreq/pane.js',
 	'wordfreq/parts-pane.js',
 	'wordfreq/backup.js',

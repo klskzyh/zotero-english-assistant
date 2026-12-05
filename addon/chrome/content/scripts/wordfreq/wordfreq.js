@@ -322,20 +322,68 @@ WordFreq.wordfreq = (function () {
 	 */
 	function filterForDisplay(rows, opts) {
 		opts = opts || {};
-		var custom = opts.hideCustom ? (opts.customWords || null) : null;
-		if (!custom || !custom.size) {
-			return { rows: rows.slice(), hiddenCustom: 0 };
-		}
-		var out = [];
-		var hiddenCustom = 0;
-		for (var i = 0; i < rows.length; i++) {
-			if (custom.has(rows[i].word)) {
-				hiddenCustom++;
-				continue;
+		var out = rows.slice();
+		var hiddenSingles = 0;
+		var hiddenShort = 0;
+		var hiddenTop = 0;
+
+		/* 「忽略只出现一次的词」与「最短词长」都只影响显示：
+		 * CSV 里这些词一直在，翻词表时才按设置藏起来。
+		 * minLength 用的是分词器口径（至少几个字母才收）。 */
+		if (opts.skipSingles === true) {
+			var keep = [];
+			for (var s = 0; s < out.length; s++) {
+				if (out[s].count > 1) {
+					keep.push(out[s]);
+				}
+				else {
+					hiddenSingles++;
+				}
 			}
-			out.push(rows[i]);
+			out = keep;
 		}
-		return { rows: out, hiddenCustom: hiddenCustom };
+
+		var min = Number(opts.minLength) || 0;
+		if (min > 1) {
+			var keepShort = [];
+			for (var k = 0; k < out.length; k++) {
+				if (String(out[k].word).length >= min) {
+					keepShort.push(out[k]);
+				}
+				else {
+					hiddenShort++;
+				}
+			}
+			out = keepShort;
+		}
+
+		var custom = opts.hideCustom ? (opts.customWords || null) : null;
+		var hiddenCustom = 0;
+		if (custom && custom.size) {
+			var kept = [];
+			for (var i = 0; i < out.length; i++) {
+				if (custom.has(out[i].word)) {
+					hiddenCustom++;
+					continue;
+				}
+				kept.push(out[i]);
+			}
+			out = kept;
+		}
+
+		if (opts.topN > 0 && out.length > opts.topN) {
+			hiddenTop = out.length - opts.topN;
+			out = out.slice(0, opts.topN);
+		}
+
+		return {
+			rows: out,
+			total: rows.length,
+			hiddenSingles: hiddenSingles,
+			hiddenShort: hiddenShort,
+			hiddenCustom: hiddenCustom,
+			hiddenTop: hiddenTop,
+		};
 	}
 
 	/**

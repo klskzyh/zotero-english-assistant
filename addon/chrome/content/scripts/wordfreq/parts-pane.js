@@ -1374,7 +1374,7 @@ WordFreq.partsPane = (function () {
 		return btn;
 	}
 
-	function renderWords(doc, body, box, paged, wholeIndex) {
+	function renderWords(doc, body, box, paged, wholeIndex, attachment) {
 		for (var i = 0; i < paged.rows.length; i++) {
 			var row = paged.rows[i];
 
@@ -1386,6 +1386,16 @@ WordFreq.partsPane = (function () {
 
 			var wordEl = doc.createXULElement('description');
 			wordEl.classList.add('wordfreq-word-text');
+			wordEl.classList.add('wordfreq-word-link');
+			if (attachment) {
+				wordEl.setAttribute('tooltiptext', '点击查看翻译');
+				wordEl.addEventListener('click', function (found) {
+					return function (event) {
+						event.preventDefault();
+						WordFreq.lookup.open(found.el, found.attachment, found.word);
+					};
+				}({ el: wordEl, attachment: attachment, word: row.word }));
+			}
 			wordEl.setAttribute('flex', '1');
 			wordEl.setAttribute('crop', 'end');
 			wordEl.textContent = row.word;
@@ -1599,10 +1609,10 @@ WordFreq.partsPane = (function () {
 			return;
 		}
 
-		var filtered = WordFreq.wordfreq.filterForDisplay(outcome.rows || [], {
+		var filtered = WordFreq.wordfreq.filterForDisplay(outcome.rows || [], Object.assign({
 			hideCustom: opts.hideCustom,
 			customWords: WordFreq.userlist.set(),
-		});
+		}, WordFreq.filterOpts()));
 		// 整本词次：有整本词频表就拿来做对照，显示成「分部/整本」
 		var wholeIndex = wholeByAttachment.get(target.attachment.id);
 		if (wholeIndex === undefined && typeof DeepSeekTranslate !== 'undefined'
@@ -1635,7 +1645,7 @@ WordFreq.partsPane = (function () {
 				+ '把下面的「隐藏自定义单词」关掉，或者去整本词频的名单弹窗里清一清。');
 		}
 		else {
-			renderWords(doc, body, resultBox, paged, wholeIndex);
+			renderWords(doc, body, resultBox, paged, wholeIndex, target.attachment);
 			// 说明白屏幕上这些条目是筛过的，不然容易以为没统计到
 			var hidden = (outcome.rows || []).length - filtered.rows.length;
 			if (hidden > 0) {

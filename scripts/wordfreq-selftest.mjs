@@ -367,6 +367,34 @@ eq('名单为空时不过滤', cf3.rows.length, 4);
 check('筛选不改动传进来的原数组', dispRows.length === 4);
 UL.clear();
 
+// 「忽略只出现一次的词」「最短词长」「前 N 个」现在只管显示，CSV 一律写全量
+// 真实数据按词次从高到低排，「前 N 个」就是截前 N 行
+const dispRows2 = [
+  { word: 'the', count: 40 },
+  { word: 'of', count: 12 },
+  { word: 'melody', count: 3 },
+  { word: 'a', count: 1 },
+];
+const cfSingles = F.filterForDisplay(dispRows2, { skipSingles: true });
+eq('忽略只出现一次的词：显示里只剩出现两次以上的',
+  cfSingles.rows.map((r) => r.word), ['the', 'of', 'melody']);
+eq('忽略只出现一次的词：隐藏计数为 1', cfSingles.hiddenSingles, 1);
+const cfShort = F.filterForDisplay(dispRows2, { minLength: 3 });
+eq('最短词长：只隐藏短词', cfShort.rows.map((r) => r.word), ['the', 'melody']);
+eq('最短词长：隐藏计数为 2', cfShort.hiddenShort, 2);
+const cfTop = F.filterForDisplay(dispRows2, { topN: 2 });
+eq('前 N 个：只留词次最高的两条', cfTop.rows.map((r) => r.word), ['the', 'of']);
+eq('前 N 个：隐藏计数为 2', cfTop.hiddenTop, 2);
+const cfNone = F.filterForDisplay(dispRows2, {});
+eq('不带条件时一条都不藏', cfNone.rows.length, 4);
+check('筛选后原数组仍完整，CSV 拿到的还是四行', dispRows2.length === 4);
+
+// 分词口径：单字母词与只出现一次的词都要算进统计，否则 CSV 里查不到
+const fullCount = F.run('a i the cat sat on the mat', { minLength: 1 });
+const wordsInFull = fullCount.rows.map((r) => r.word);
+check('单字母词进入词表', wordsInFull.indexOf('a') >= 0, wordsInFull.join(','));
+check('只出现一次的单词也进入词表', wordsInFull.indexOf('cat') >= 0, wordsInFull.join(','));
+
 // ── 2f. CSV 反解析与已有词频表的查找 ────────────────────
 const csvSample = F.buildCsv(
   [

@@ -26,17 +26,29 @@ WordFreq.prefSet = function (key, value) {
 	}
 };
 
+/**
+ * 分词选项：只管怎么切词、怎么归并，不管显示上的筛选。
+ * 0.2.0 起 CSV 一律写全量词表，最短词长与「忽略只出现一次」都只影响面板显示，
+ * 所以这里不带 minLength / skipSingles / topN。
+ */
 WordFreq.tokenOpts = function () {
 	return {
 		mergeCase: this.prefGet('mergeCase', true) !== false,
 		splitHyphen: this.prefGet('splitHyphen', true) !== false,
 		joinLineBreakHyphen: this.prefGet('joinLineBreakHyphen', true) !== false,
-		minLength: this.minLengthFromPref(),
+		minLength: 1,
 		includeStopwords: this.prefGet('includeStopwords', true) !== false,
-		skipSingles: this.prefGet('skipSingles', true) !== false,
-		topN: Number(this.prefGet('topN', 0)) || 0,
 		lemmatize: this.prefGet('lemmatize', true) !== false,
 		mergePossessive: this.prefGet('mergePossessive', true) !== false,
+	};
+};
+
+/** 显示层面的筛选，只作用于词频面板，不写进 CSV */
+WordFreq.filterOpts = function () {
+	return {
+		skipSingles: this.prefGet('skipSingles', true) !== false,
+		minLength: this.minLengthFromPref(),
+		topN: Number(this.prefGet('topN', 0)) || 0,
 	};
 };
 
@@ -344,8 +356,17 @@ WordFreq.runOne = async function (attachment, line) {
 	if (this.prefGet('includeStopwords', true) === false) {
 		filterNotes.push('已过滤英语停用词');
 	}
+	// 0.2.0 起这两项只影响面板显示，CSV 里始终是全量词表
 	if (this.prefGet('skipSingles', true) !== false) {
-		filterNotes.push('已忽略只出现一次的词');
+		filterNotes.push('词频面板不显示只出现一次的词（CSV 里仍在）');
+	}
+	var minLen = this.minLengthFromPref() - 1;
+	if (minLen > 0) {
+		filterNotes.push('词频面板不显示长度不超过 ' + minLen + ' 的单词（CSV 里仍在）');
+	}
+	var topN = Number(this.prefGet('topN', 0)) || 0;
+	if (topN > 0) {
+		filterNotes.push('词频面板只看前 ' + topN + ' 个高频词（CSV 里仍是全部）');
 	}
 
 	var csv = this.wordfreq.buildCsv(stats.rows, {

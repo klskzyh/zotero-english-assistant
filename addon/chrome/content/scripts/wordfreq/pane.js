@@ -51,6 +51,10 @@ WordFreq.pane = (function () {
 		'.wordfreq-pane button.wordfreq-mark:hover { background: rgba(128,128,128,.22); }',
 		'.wordfreq-pane button.wordfreq-mark[data-inlist="true"] { opacity: .45; }',
 		'.wordfreq-pane .wordfreq-word { min-height: 18px; }',
+		'.wordfreq-pane .wordfreq-word-link { cursor: pointer; }',
+		'.wordfreq-pane .wordfreq-word-link:hover {',
+		'  text-decoration: underline; color: var(--accent-blue, #3b82f6);',
+		'}',
 		'.wordfreq-pane .wordfreq-count { font-variant-numeric: tabular-nums; margin-left: 8px; }',
 		'.wordfreq-pane button.wordfreq-star {',
 		'  appearance: none; -moz-appearance: none;',
@@ -77,6 +81,13 @@ WordFreq.pane = (function () {
 		'.wordfreq-panel button.wordfreq-panel-btn:hover { background: rgba(128,128,128,.22); }',
 		'.wordfreq-panel button.wordfreq-panel-btn:active { background: rgba(128,128,128,.32); }',
 		'.wordfreq-panel-list { overflow-y: auto; max-height: 320px; min-height: 40px; margin-top: 2px; }',
+		// 点词查翻译的弹窗，卡片本体沿用翻译面板那套 ds-* 样式
+		'.ea-lookup { padding: 8px 10px 6px; }',
+		'.ea-lookup-body { max-height: 60vh; overflow-y: auto; }',
+		'.ea-lookup-head { margin-bottom: 6px; }',
+		'.ea-lookup-word { font-weight: 600; font-size: 13px; }',
+		'.ea-lookup-hint { font-size: 12px; opacity: .75; padding: 2px 0; }',
+		'.ea-lookup-error { font-size: 12px; color: #d9534f; padding: 2px 0; }',
 		'.wordfreq-panel-row { min-height: 22px; }',
 		'.wordfreq-panel button.wordfreq-panel-x {',
 		'  appearance: none; -moz-appearance: none;',
@@ -300,7 +311,7 @@ WordFreq.pane = (function () {
 		return btn;
 	}
 
-	function renderWords(doc, body, box, paged) {
+	function renderWords(doc, body, box, paged, attachment) {
 		for (var i = 0; i < paged.rows.length; i++) {
 			var row = paged.rows[i];
 
@@ -312,9 +323,20 @@ WordFreq.pane = (function () {
 
 			var wordEl = doc.createXULElement('description');
 			wordEl.classList.add('wordfreq-word-text');
+			wordEl.classList.add('wordfreq-word-link');
 			wordEl.setAttribute('flex', '1');
 			wordEl.setAttribute('crop', 'end');
 			wordEl.textContent = row.word;
+			// 点词就地看翻译：只发单词本身，不带上下文
+			if (attachment) {
+				wordEl.setAttribute('tooltiptext', '点击查看翻译');
+				wordEl.addEventListener('click', function (found) {
+					return function (event) {
+						event.preventDefault();
+						WordFreq.lookup.open(found.el, found.attachment, found.word);
+					};
+				}({ el: wordEl, attachment: attachment, word: row.word }));
+			}
 
 			var countEl = doc.createXULElement('description');
 			countEl.classList.add('wordfreq-count');
@@ -800,10 +822,10 @@ WordFreq.pane = (function () {
 		show(openBtn, !!lastPath.get(body));
 
 		var allRows = outcome.rows || [];
-		var filtered = WordFreq.wordfreq.filterForDisplay(allRows, {
+		var filtered = WordFreq.wordfreq.filterForDisplay(allRows, Object.assign({
 			hideCustom: opts.hideCustom,
 			customWords: WordFreq.userlist.set(),
-		});
+		}, WordFreq.filterOpts()));
 		var paged = WordFreq.wordfreq.page(filtered.rows, opts.pageSize, getPage(body));
 		pageIndex.set(body, paged.pageIndex);
 
@@ -820,7 +842,7 @@ WordFreq.pane = (function () {
 				{ cls: 'wordfreq-line', style: 'white-space:normal;line-height:1.6' });
 		}
 		else {
-			renderWords(doc, body, resultBox, paged);
+			renderWords(doc, body, resultBox, paged, target.attachment);
 		}
 
 		show(pager, filtered.rows.length > 0);

@@ -151,3 +151,9 @@ Zotero 的「设置 → 英文助手」原来有两个条目（`英文助手 · 
 4. **未在真机验证过的部分**：EPUB 的整本与分部 CSV 落盘位置（`_wordfreq.csv` 与 `_wordfreq_pct_…csv`）、`counts.js` 的「本书词次」对 EPUB 是否命中同一份表、`getText()` EPUB 分支的 `note` 文案。
 
 排查入口：`wordfreq/source.js`（`isEpubAttachment` / `findTextSource` / `getText` 的 EPUB 分支）、`translate/context.js`（`isEpub()` / `budgetFor()` / `buildContext()`）、`wordfreq/parts-pane.js`（`attachmentKind` / `sliceByPercent` / `runForBody` 的 EPUB 分支）。
+## 点词查翻译与「筛选只管显示」（0.2.0）
+
+- 词频表里的单词可点：`addon/chrome/content/scripts/wordfreq/lookup.js` 暴露 `WordFreq.lookup.open(anchor, attachment, word)`，弹窗（`#ea-wordfreq-lookup-panel`，类型 `panel`）里用 `DeepSeekTranslate.render.entryCard()` 画和翻译面板一样的卡片。请求走 `DeepSeekTranslate.service.translate({ attachmentID, text })`，不带上下文，所以卡片里没有「在本句中的含义」。结果同时进「AI 翻译」区块历史。
+- 弹窗只建一次，复用同一个 `panel`；卡片上的「删除」是空函数，因为这份结果本来就是临时的。
+- 接线在 `pane.js` / `parts-pane.js` 的 `renderWords()`：单词节点加 `wordfreq-word-link` 类与 `tooltiptext`，`click` 里调 `WordFreq.lookup.open()`；附件从 `target.attachment` 传下来。
+- 口径改动：`WordFreq.tokenOpts()` 固定 `minLength: 1` 且不再传 `skipSingles`，所以单字母词与只出现一次的词都会写进 CSV；三个筛选项改由 `WordFreq.filterOpts()` 生成，只喂给 `filterForDisplay()`（`wordfreq.js:323`），只影响窗格显示。设置的文案没动。
