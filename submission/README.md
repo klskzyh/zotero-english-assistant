@@ -198,7 +198,7 @@
 | 规模 | 137 轮对话、111 次提交、26 个脚本模块、约 1.3 万行代码 |
 | 验证 | 每次改动跑静态检查 + 翻译自测 232 项 + 词频自测 300 项 + 冒烟 32 项，全绿才打包 |
 
-哪些地方是我判断的、哪些是 AI 改的，都按轮次整理在协作日志中（正在重写，暂不公开）。
+哪些地方是我判断的、哪些是 AI 改的，都按轮次整理在 [AI 协作日志](AI-COLLABORATION-LOG.md) 里：六轮早期开发，每轮贴的是当时的用户原话、模型自己的思考文本、调用的工具与命令、给用户的回复，没有事后润色。
 
 ## 相关链接
 
@@ -304,5 +304,6 @@ Requires Zotero 7 or newer; developed and tested on Zotero 10.0.6 (Gecko 140).
 ## License and credits
 
 - Code generated with DeepSeek; released under the **MIT** license, see [LICENSE](LICENSE).
+- Built with the DeepSeek Harness coding agent (`deepseek-flash`). Six rounds of that collaboration — my messages, the model's own reasoning text, the tools it called, its replies — are preserved verbatim in [AI-COLLABORATION-LOG.md](AI-COLLABORATION-LOG.md).
 - Icons in the sidebar and settings come from [Lucide](https://github.com/lucide-icons/lucide), ISC license; full text in `addon/chrome/content/icons/LICENSE-lucide.txt`.
 - Thanks to Zotero for an open plugin API, and to the model providers for their APIs.
