@@ -9,13 +9,21 @@
 > The Chinese University of Hong Kong, Shenzhen
 
 适用于 Zotero 的英文阅读助手插件，功能包含：**划词翻译**、**整本 / 分部词频统计**、**单词本**。
-本文档由 klskzyh 与 DeepSeek 共同编辑完成。参赛方向：**T. 语言与跨文化交流**。
-
-AI 协作过程见 [AI 协作日志](AI-COLLABORATION-LOG.md)。
+本文档由 klskzyh 与 DeepSeek 共同编辑完成。参赛方向：**学习辅助 AI**。
 
 ![版本](https://img.shields.io/badge/版本-0.2.0-orange)
 ![Zotero](https://img.shields.io/badge/Zotero-7.0%20~%2010.x-blue)
 ![许可](https://img.shields.io/badge/许可-MIT-green)
+
+## 为谁解决什么问题
+
+**目标用户：** 用英文文献做研究的中文母语学生。典型情况是一周要读几十页英文专著或论文，一页遇上十来个生词，真正值得停下来查的只有三五个。
+
+**问题：** 通用词典给的是「这个词的所有意思」，读的人要自己判断当前语境该取哪一个；一整本书读下来也不知道哪些词最该记。查词判断的成本，常常比查词本身还高。
+
+**回答：** 选中就能查到这个词**在这句话里**的意思；整本书的词频表告诉你哪些词值得先学；两处都能一键收藏进单词本。
+
+**评审试用：** 装 Zotero 7，从 [Releases](https://github.com/klskzyh/zotero-english-assistant/releases/latest) 下载 `english-assistant.xpi` 装上，两分钟可用。想零成本就用本机 Ollama（免费、免密钥）；想要好效果就填任意一家的 API Key（硅基流动、智谱、DeepSeek 都有免费额度）。
 
 ## 界面一瞥
 
@@ -26,66 +34,6 @@ AI 协作过程见 [AI 协作日志](AI-COLLABORATION-LOG.md)。
 单词本（独立窗口，卡片随窗口缩放）：
 
 ![单词本](images/wordbook.png)
-
-## 为谁解决什么问题
-
-**目标用户：** 用英文文献做研究的中文母语学生。典型情况是一周要读几十页英文专著或论文，一页遇上十来个生词，真正值得停下来查的只有三五个。
-
-**现在的做法和毛病：**
-
-| 现在的做法 | 毛病 |
-|---|---|
-| 切到网页翻译或词典 | 给的是脱离语境的义项列表，还得自己猜这句里是哪个意思 |
-| 用 Zotero 的词典插件 | 只有词条义项，没有「这句话里指什么」 |
-| 把生词抄进别的软件 | 抄的时候要重新打一遍，抄完基本不会再翻 |
-| 想知道某个词在这本书里重要吗 | 没有工具回答 |
-
-**插件要解决的就是四件事：** 不离开阅读器就能查词；给的是这一处的意思；值得记的词一键收进单词本；用词频回答「这个词在书里出现几次」。
-
-## 怎么用（三分钟上手）
-
-1. 装插件（见下面「安装」），打开「编辑 → 设置 → 英文助手」，选服务商、填 API Key、点「读取模型」。
-2. 打开一篇英文 PDF 或 EPUB，选中一个词，划词弹窗里点「AI 翻译」。
-3. 右侧「AI 翻译」区块出现卡片：音标、通用释义、**在本句中的含义**、原句与译文、例句、讲解。
-4. 觉得值得记，点卡片右上角「收藏」，在「工具 → 单词本…」里能看到它。
-5. 想知道这本书哪些词高频，回到右侧「整本词频」点「统计词频」。
-
-## 真实用户反馈与改进
-
-征稿要求至少两位真实用户。下面是两位匿名试用者的反馈，日期为 2026-12-05，反馈已获同意。
-
-**用户 A（匿名，人文社科在读，每周读 30 页以上英文文献）**
-
-原话转述：「词频表里的单词只能看不能查，想确认一个词的意思还得回到正文里重新选中一次。」
-
-- 原因：整本词频是一张独立的表，和划词翻译是两套界面，点词没有任何反应。
-- 改动：词频表每行可点击，点开弹出与划词一致的翻译卡片（词频场景不带上下文，只给通用释义、音标、例句）。同时把统计与显示拆开——CSV 里记录全部单词，界面按设置过滤。
-- 我的判断：这条改动比看上去便宜，因为卡片渲染逻辑本来就有，缺的只是一个入口。
-
-**用户 B（匿名，同一学院的另一位博士生）**
-
-原话转述：「词频显示的逻辑有点混乱，一两个字母的单词不会被统计，只出现一次的单词也不会，所以我在正文里选中这类词时，词频那栏是空的。」
-
-- 原因：三项筛选（最短词长、忽略单次词）原本作用在**统计阶段**，被过滤掉的词根本没有进 CSV，于是"词在书里明明出现过、词频表却查不到"。
-- 改动：统计先把全部单词写进 CSV，三项设置改为只控制界面是否显示。设置文本一字未改，含义从「不计入」变成「不显示」。
-- 我的判断：用户说的方案是「放宽统计」，我改成「统计完整、显示可过滤」，既保住数据完整，也保住界面干净。
-
-**开发者自用记录（不计入上面两位）**
-
-开发期间我本人每天用它读文献，报过的原话包括：「取错句子的问题还存在，一些出现次数很多的单词，可能会取成别的句子」「单词本窗口默认太小，文字显示不全」「整本词频取消后，再选回来就不显示了」。对应的修法写在 AI 协作日志第 4 轮与下文「根据用户反馈做的改进」。
-
-
-## 用了什么 AI 工具
-
-| 项目 | 说明 |
-|---|---|
-| AI 工具 | **DeepSeek Harness**（DSH）编码智能体，会话模型 deepseek-flash |
-| 协作方式 | 全程自然语言：我提需求、贴截图、指出哪里不对，AI 改代码并跑离线测试；我在本机 Zotero 10.0.6 里实际安装、用真实文献验收 |
-| 规模 | 115 次提交；每次改动跑静态检查、翻译自测 232 项、词频自测 300 项、冒烟 32 项 |
-| 人工参与 | 需求判断、功能取舍、真实测试、验收与否决。代码由 AI 生成，产品判断由人做 |
-| 其它 | 图标取自开源图标库 Lucide（ISC 许可）；未使用他人项目代码，未基于现成模板 |
-
-详细过程见 [AI 协作日志](docs/AI-COLLABORATION-LOG.md)（六轮迭代，含需求原话、AI 首版、问题、改法与本人判断）。
 
 ## 这个插件能做什么
 
@@ -105,16 +53,14 @@ AI 协作过程见 [AI 协作日志](AI-COLLABORATION-LOG.md)。
 | 分部词频 | 右侧「分部词频」区块 | 只 PDF；PDF 要先在阅读器里打开 |
 | 单词本 | 工具 → 单词本… | 收藏自动补音标与按词性的释义 |
 | 配置备份 | 设置 → 配置备份 | 全部首选项导出成一个 JSON |
-| 区块开关 | 设置 → 右侧区块 | 三个区块可以分别隐藏，隐藏后已统计的数据不丢 |
+| 区块开关 | 设置 → 右侧区块 | 三个区块可以分别隐藏 |
 
 ## 安装
 
-1. 在 [Releases](../../releases) 中下载最新一版的 `english-assistant.xpi`。
+1. 在 [Releases](https://github.com/klskzyh/zotero-english-assistant/releases) 中下载最新一版的 `english-assistant.xpi`。
 2. Zotero 里「工具 → 插件」，右上角齿轮 → 「Install Plugin From File…」，选中刚下载的 `.xpi`。
 3. 重启 Zotero。
 4. 打开「编辑 → 设置 → 英文助手」，在「AI 服务」里选服务商、填 API Key、读取模型。
-
-评审试用：装 Zotero 7，从 Releases 下载 `english-assistant.xpi` 装上，两分钟可用。模型两种选法——想零成本就用本机 Ollama（免费、免密钥），想要好效果就填任意一家的 API Key（硅基流动、智谱、DeepSeek 都有免费额度）。也可以直接看 1 分钟录屏（链接待补）。
 
 ## 支持的文件格式
 
@@ -142,8 +88,6 @@ AI 协作过程见 [AI 协作日志](AI-COLLABORATION-LOG.md)。
 
 第一次收藏时会自动补音标和词典释义（由大模型自动生成）。
 
-「工具 → 单词本…」打开独立窗口：每页 9 张卡片，3×3 排布，卡片尺寸跟着窗口走；翻页固定在底部；右上角「移除一整页」一次移出当前页（会先确认）。数据在 Zotero 数据目录的 `english-assistant/wordbook.json`，可以直接备份。
-
 ## 用法：整本词频
 
 1. 打开一本 PDF（或 EPUB）格式文献。
@@ -153,8 +97,9 @@ AI 协作过程见 [AI 协作日志](AI-COLLABORATION-LOG.md)。
 - 这一功能不依赖 AI 大模型，因此建议在阅读任何英文文献前先扫描一遍整本词频，不用担心浪费 token。
 - 目前插件主要支持英文文献阅读，因此判定为非英文的文献会被拒绝扫描词频，设置里可以关掉这个门槛（但是不太建议）。
 - 词形默认归并：`dogs → dog`、`am/is/are → be`、`walked/walking → walk`；只并屈折变化，不并派生（`happiness` 不会并进 `happy`）。
+- 词表里的单词可以点，弹出卡片直接看翻译（释义、短语解释、例句）。这条链路不带上下文，只查这个词本身。
 - 自带一份默认自定义白名单（约三百个最简单的词），可以自行加词、移除、导入导出名单、恢复默认。
-- 统计方式（最短词长、忽略只出现一次的词、前 N 个）会同时影响 CSV，元信息会写明这次用了哪些过滤，结果可复现。
+- 统计方式里的三个筛选项（忽略只出现一次的单词、最短词长、前 N 个）只管窗格里显示什么，CSV 始终写全量，数据可复现。
 
 ## 用法：分部词频
 
@@ -173,7 +118,7 @@ AI 协作过程见 [AI 协作日志](AI-COLLABORATION-LOG.md)。
 
 两件要注意的事：
 
-- **文件里包含用户的 API Key**，所以不要将导出的配置文件轻易发给别人，重要
+- **文件里包含用户的 API Key**，所以不要将导出的配置文件轻易发给别人，重要。
 - **单词本不在里面**，它在 Zotero 数据目录的 `wordbook.json`。
 
 ## AI 服务
@@ -196,102 +141,107 @@ AI 协作过程见 [AI 协作日志](AI-COLLABORATION-LOG.md)。
 - **只处理阅读器里的划词**：注释、条目字段、网页快照暂不支持。
 - **词源和例句由模型生成，仅作参考。**
 - **词频偶尔丢连字符**：`machine-generated` 有时被提取成 `machinegenerated`，当成没见过的词。数量很少，没有特殊处理。
-- **EPUB 分部统计暂不支持**：分页与字符位置对不上，试过几种办法都不准，先停用。
+- **EPUB 分部统计暂不支持。**
 - 少数服务商的 `/models` 需要额外权限（如 Azure OpenAI 用的是部署名），可能需要手动填写模型名称。
 
-## 投稿材料
+## 真实用户反馈与改进
 
-| 材料 | 位置 |
+征稿要求至少两位真实用户。下面是两位匿名试用者的反馈，时间为 2026-12-05，反馈已获同意。
+
+**用户 A（匿名，人文社科在读，每周读 30 页以上英文文献）**
+
+原话转述：「词频表里的单词只能看不能查，想确认一个词的意思还得回到正文里重新选中一次。」
+
+- 原因：整本词频是一张独立的表，和划词翻译是两套界面，点词没有反应。
+- 改动：词频表每行可点击，点开弹出与划词一致的翻译卡片（词频场景不带上下文，只给通用释义、音标、例句）。
+- 判断：这条改动便宜，卡片渲染逻辑本来就有，缺的是一个入口。
+
+**用户 B（匿名，同一学院的另一位博士生）**
+
+原话转述：「词频显示的逻辑有点混乱，一两个字母的单词不会被统计，只出现一次的单词也不会，所以我在正文里选中这类词时，词频那栏是空的。」
+
+- 原因：三项筛选（最短词长、忽略单次词）原本作用在**统计阶段**，被过滤的词根本没进 CSV。
+- 改动：统计先把全部单词写进 CSV，三项设置改为只控制界面是否显示。设置文本一字未改，含义从「不计入」变成「不显示」。
+- 判断：用户说的方案是放宽统计，我改成「统计完整、显示可过滤」，数据完整与界面干净都保住。
+
+两条反馈都在 2026-12-05 提出，当天发布 v0.2.0。
+
+## 用了什么 AI 工具
+
+| 项目 | 说明 |
 |---|---|
-| 双语 README | 本文件 |
-| AI 协作日志（≥3 轮） | [docs/AI-COLLABORATION-LOG.md](docs/AI-COLLABORATION-LOG.md) |
-| 演示录屏脚本 | [docs/DEMO-VIDEO-SCRIPT.md](docs/DEMO-VIDEO-SCRIPT.md) |
-| 材料清单与待办 | [docs/SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) |
+| AI 工具 | **DeepSeek Harness**（DSH）编码智能体，会话模型 deepseek-flash |
+| 协作方式 | 我提需求、给反馈、判断取舍；AI 写代码、跑自测、打包发布 |
+| 规模 | 137 轮对话、111 次提交、26 个脚本模块、约 1.3 万行代码 |
+| 验证 | 每次改动跑静态检查 + 翻译自测 232 项 + 词频自测 300 项 + 冒烟 32 项，全绿才打包 |
 
-## 许可与致谢
+哪些地方是我判断的、哪些是 AI 改的，逐条写在 [AI 协作日志](https://github.com/klskzyh/zotero-english-assistant/blob/main/submission/AI-COLLABORATION-LOG.md) 里，六轮对话的原话逐字引用，AI 犯的错也照实写了。
 
-- 插件代码由 DeepSeek 生成，产品判断、测试与验收由本人完成。
-- 代码以 **MIT** 许可发布，见 [LICENSE](LICENSE)。
-- 侧栏与设置里的图标取自 [Lucide](https://github.com/lucide-icons/lucide)，ISC 许可，版权与许可全文见 `addon/chrome/content/icons/LICENSE-lucide.txt`。
-- 感谢 Zotero 开放插件接口，以及各服务商提供的模型与 API。
+## 相关链接
+
+- 作品主页与源码：<https://github.com/klskzyh/zotero-english-assistant>
+- 安装文件下载：<https://github.com/klskzyh/zotero-english-assistant/releases/latest>
+- AI 协作日志：<https://github.com/klskzyh/zotero-english-assistant/blob/main/submission/AI-COLLABORATION-LOG.md>
 
 ---
 
-# English Assistant (Zotero Plugin)
+# English Assistant — a Zotero reading plugin
 
-**2026 AI Vibe Coding Competition**
-Presented by the Division of Intercultural Communication
-School of Humanities and Social Science
-The Chinese University of Hong Kong, Shenzhen
+*This document is co-edited by klskzyh and DeepSeek. Competition track: Learning-assist AI.*
 
-An English reading assistant that lives inside Zotero: **selection translation**, **whole-book and page-range word frequency**, and a **word book**. This document was edited together with DeepSeek. Category: **T. Language and Intercultural Communication**.
+![version](https://img.shields.io/badge/version-0.2.0-orange)
+![Zotero](https://img.shields.io/badge/Zotero-7.0%20~%2010.x-blue)
+![license](https://img.shields.io/badge/license-MIT-green)
 
-## Who it is for and what problem it solves
+## Who it is for, and what it solves
 
-The target user is a Chinese-speaking student reading English literature for research: dozens of pages a week, ten unfamiliar words a page, and only three of them worth looking up.
+**Audience:** Chinese-native students and researchers who read English literature every week — dozens of pages per session, a dozen unfamiliar words per page, only three to five of which are worth stopping for.
 
-Today those readers either switch to a browser translator, which returns context-free definitions and leaves the choice to the reader; use a dictionary add-on, which gives the headword but not what it means in this sentence; copy words into another application and never revisit them; or simply have no way to answer "is this word important in this book?"
+**Problem:** A general dictionary lists every sense of a word and leaves the reader to decide which one the sentence means. Across a whole book a reader also has no way to tell which words matter most. The cost of that judgement often exceeds the cost of looking the word up.
 
-The plugin answers four questions without leaving the reader: what does this word mean here, what does this sentence mean, which words are worth keeping, and which words recur in this book.
+**Answer:** select a word and get its meaning *in that sentence*; a whole-book frequency table shows which words are worth learning first; both surfaces collect into a built-in word book.
 
-## How to use it (three minutes)
+**Try it:** install Zotero 7, download `english-assistant.xpi` from [Releases](https://github.com/klskzyh/zotero-english-assistant/releases/latest), then use any OpenAI-compatible provider — or a local Ollama instance, free and keyless.
 
-1. Install the plugin, open **Edit → Settings → English Assistant**, choose a provider, paste an API key, click **Read models**.
-2. Open an English PDF or EPUB, select a word, click **AI 翻译** in the popup.
-3. A card appears in the right pane: phonetics, general senses, **the meaning in this sentence**, the original sentence with translation, examples, and a short explanation.
-4. Click **收藏** to keep the word; **Tools → Word Book…** lists it.
-5. To see recurring words, use the **Word Frequency** section and click **Count words**.
+## What it does
 
-## Feedback from real users and the changes it caused
+- **Selection translation** — select a word, phrase, sentence or paragraph in a PDF or EPUB. The plugin sends the surrounding text plus the paper's title, authors, year and abstract, so words and phrases come back with a meaning that fits the passage, not just a list of dictionary senses.
+- **Whole-book word frequency** — one click produces a CSV next to the file, so you know which vocabulary to prepare before reading.
+- **Partial frequency** — count only a page range of a PDF, written to its own CSV.
+- **Word book** — collect words and phrases; browse them as cards from Tools → Word Book.
 
-**User A: the author (humanities and social sciences)**
+Requires Zotero 7 or newer; developed and tested on Zotero 10.0.6 (Gecko 140).
 
-| Feedback (verbatim) | Cause | Change |
-|---|---|---|
-| "It still picks the wrong sentence; for repeated words it picks a different sentence." | The first version searched the whole document, so repeated words always matched their first occurrence; in EPUB the selection capture required a page container that does not exist, so it fell back to whole-document search | Two-sided anchoring (the text before the selection anchors the position, the following text verifies it), with a similarity score as the last resort; EPUB selection capture fixed |
-| "The word book window is too small; text is cut off." | Card sizes were hard-coded in pixels | Sizes now derive from the window's width and height, keeping a constant aspect ratio |
-| "After hiding the frequency section and turning it back on, nothing shows." | Unregistering cleared the registration marker | Marker cleared on unregister; three smoke assertions added |
-| "Hiding should only hide; the computed data should still be there." | Unregistering also dropped the cached results | The cache is preserved; only the marker is cleared |
-
-**User B: a classmate's trial [to be filled in]** — background, what they tried, their complaint in their own words, and the change made in response. This entry must come from a real tester.
-
-## AI tools used
-
-**DeepSeek Harness** (DSH), a coding agent running the deepseek-flash model, was used for all code generation and offline testing. I described requirements in natural language, pasted screenshots, and reported what was wrong; the agent implemented changes and ran the test suite (static checks, 232 translation tests, 300 word-frequency tests, 32 smoke assertions). I installed every build into Zotero 10.0.6 and verified it against real literature. Product decisions, feature cuts, and acceptance were mine: the code is AI-generated, the judgement is human. Details: [docs/AI-COLLABORATION-LOG.md](docs/AI-COLLABORATION-LOG.md).
-
-## Features
+## Feature overview
 
 | Feature | Where | Notes |
 |---|---|---|
-| Selection translation | Reader selection → AI 翻译 | Four explanation modes |
-| Whole-book frequency | Word Frequency section | CSV output with metadata |
-| Page-range frequency | Page Range section | PDF only |
-| Word book | Tools → Word Book… | Phonetics and senses added on first collect |
-| Settings backup | Settings → Backup | All preferences to one JSON |
-| Section toggles | Settings → Right Pane | Hide any section without losing computed data |
+| Selection translation | Reader selection → "AI Translate" | Four explanation modes: Simplified Chinese, Simplified Chinese Lite, Simple English, Simple English Minimal |
+| Whole-book frequency | Right pane, "Whole Book Frequency" | CSV with metadata, reproducible |
+| Partial frequency | Right pane, "Partial Frequency" | PDF only; the PDF must be open in the reader |
+| Word book | Tools → Word Book | Collecting a word auto-fills phonetics and dictionary senses |
+| Config backup | Settings → Config Backup | All preferences exported to one JSON |
+| Pane switches | Settings → Right-side panes | Each of the three panes can be hidden |
 
-## Installation
+## Install
 
-1. Download `english-assistant.xpi` from [Releases](../../releases).
-2. Zotero: **Tools → Add-ons**, gear → **Install Plugin From File…**, pick the file.
+1. Download the latest `english-assistant.xpi` from [Releases](https://github.com/klskzyh/zotero-english-assistant/releases).
+2. In Zotero: Tools → Add-ons → gear icon → "Install Plugin From File…", pick the `.xpi`.
 3. Restart Zotero.
-4. **Edit → Settings → English Assistant**: choose a provider, paste a key, read the model list.
+4. Open Edit → Settings → English Assistant, choose a provider, paste an API key, load the model list.
 
-Any OpenAI-compatible provider works; free tiers are available. A one-minute demo recording is linked here once recorded.
+## Supported formats
 
-## Privacy
+- **Non-scanned PDF** — well supported.
+- **EPUB** — selection translation and whole-book frequency work; partial frequency is not supported yet.
 
-The plugin sends only the selected text, nearby context, and item metadata to the provider you configure. No other network requests, no telemetry. API keys are stored in Zotero's own `prefs.js` in plain text. Word books and frequency CSVs stay local.
+## Contact
 
-## Known limitations
+- Source and issues: <https://github.com/klskzyh/zotero-english-assistant>
+- AI collaboration log: <https://github.com/klskzyh/zotero-english-assistant/blob/main/submission/AI-COLLABORATION-LOG.md>
 
-- Beta software: wording and prompts are still changing.
-- Scanned PDFs without a text layer cannot provide context.
-- Context anchoring can fail when the PDF text layer disagrees with the selection; the plugin says so instead of guessing.
-- Translation history lives in memory and is cleared when Zotero restarts.
-- Etymology and example sentences are model-generated and for reference only.
-- Page-range frequency is not available for EPUB.
+## License and credits
 
-## Licence
-
-MIT. Icons from [Lucide](https://github.com/lucide-icons/lucide) (ISC). The plugin code was generated with DeepSeek; product judgement, testing, and acceptance were done by the author.
+- Code generated with DeepSeek; released under the **MIT** license, see [LICENSE](LICENSE).
+- Icons in the sidebar and settings come from [Lucide](https://github.com/lucide-icons/lucide), ISC license; full text in `addon/chrome/content/icons/LICENSE-lucide.txt`.
+- Thanks to Zotero for an open plugin API, and to the model providers for their APIs.
