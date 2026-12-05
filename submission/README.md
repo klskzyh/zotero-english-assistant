@@ -17,23 +17,47 @@
 
 ## 为谁解决什么问题
 
-**目标用户：** 用英文文献做研究的中文母语学生。典型情况是一周要读几十页英文专著或论文，一页遇上十来个生词，真正值得停下来查的只有三五个。
+**目标用户：** 用英文文献做研究的中文母语学生、研究者，用于提升阅读的准确度、提高阅读效率。
 
-**问题：** 通用词典给的是「这个词的所有意思」，读的人要自己判断当前语境该取哪一个；一整本书读下来也不知道哪些词最该记。查词判断的成本，常常比查词本身还高。
+**问题：** 1、在阅读英文文献时，因为文献专业性较强，如果直接查词典或使用通用翻译软件，可能无法快速获得其在当前语境下的准确含义，甚至有可能会被误导。
+2、第一次遇到某个生词时，有时很难判断这个单词是否有被记住的价值（如果这个单词只出现了一两次，那就不太有必要记忆；如果单词在这本书出现几十上百次，那么越早记住这个单词则越可以提高阅读效率。但我们通常很难在很早的阶段就意识到单词是否有这样的价值）
+3、目前市面常见词典、翻译软件或插件，提供的大多是中文释义，阅读者在读英文文献时，需要频繁切换中英文语境，不利于阅读效率提升。
 
-**回答：** 选中就能查到这个词**在这句话里**的意思；整本书的词频表告诉你哪些词值得先学；两处都能一键收藏进单词本。
+**回答：** 1、在文章中选取单词并点击翻译后，该插件可调取文章摘要等信息以及该单词的上下文，结合上下文给出最合适的解释。
+2、插件包含“词频”功能，即统计文章里的所有单词，每个在全文中出现了多少次、以及在用户自己选定的文章片段中出现了多少次。插件提供独立卡片列出所有单词的词频，在用户查询某个单词时，翻译卡片上也会显示出该单词的词频。提供给用户一种可能性：在第一次遇到某个单词，甚至是正式开始阅读之前，就可以收集到有价值的单词提前背诵，以提高阅读效率。
+3、插件提供“简单英文模式”，用一种类似于给英文母语的幼儿解释单词的语气，用非常简单的词汇和句子解释当前单词。
 
-**评审试用：** 装 Zotero 7，从 [Releases](https://github.com/klskzyh/zotero-english-assistant/releases/latest) 下载 `english-assistant.xpi` 装上，两分钟可用。想零成本就用本机 Ollama（免费、免密钥）；想要好效果就填任意一家的 API Key（硅基流动、智谱、DeepSeek 都有免费额度）。
+**评审试用：** 装 Zotero 7以上版本（通常最新版本Zotero即可），从 [Releases](https://github.com/klskzyh/zotero-english-assistant/releases/latest) 下载 `english-assistant.xpi` ，根据下文的指引安装此插件。可用本机 Ollama（免费、免密钥）或任意一家主流大模型的 API Key（硅基流动、智谱、DeepSeek 等，最为推荐的是DeepSeek的flash模型）。
 
 ## 界面一瞥
 
-翻译卡片（右侧栏，宽度约 380px）：
+翻译卡片（右侧栏，简体中文模式）：
 
 ![翻译卡片](images/card.png)
+
+简单英文模式：
+
+![简单英文模式](images/simple-english.png)
 
 单词本（独立窗口，卡片随窗口缩放）：
 
 ![单词本](images/wordbook.png)
+
+整本词频（右侧栏）：
+
+![整本词频](images/wordfreq.png)
+
+分部词频（右侧栏，输入框上右键可填当前页码）：
+
+![分部词频](images/parts.png)
+
+## 完整介绍视频（18 分钟）
+
+插件有完整的视频使用说明，从安装、配置 API、划词翻译到词频与单词本逐项演示：
+
+[【自制插件】我制作了一款辅助英文文献阅读的 Zotero 插件](https://www.bilibili.com/video/BV17isH6sE4E)（B 站，18 分钟）
+
+视频录制于较早的版本，界面细节与当前 0.2.0 略有差异，功能与操作方式一致。
 
 ## 这个插件能做什么
 
@@ -137,6 +161,7 @@
 - **测试版**：界面与提示词还在调整。
 - **扫描版 PDF 没有文字层时取不到上下文**：翻译会照常进行并标明上下文不可用，词频会因文本太短而拒绝。
 - **语境定位可能失败**：PDF 文字层与选区不一致时（罕见字符、连字、断词），插件会说明定位失败。
+- **语境定位可能出错**：在定位非常常见的单词时，可能定位到另一处出现的位置，此时「原句」与「在本句中的含义」会以那一处为准，需要读者自行核对一眼。
 - **翻译历史在内存里**：重启 Zotero 后清空。
 - **只处理阅读器里的划词**：注释、条目字段、网页快照暂不支持。
 - **词源和例句由模型生成，仅作参考。**
@@ -146,11 +171,9 @@
 
 ## 真实用户反馈与改进
 
-征稿要求至少两位真实用户。下面是两位匿名试用者的反馈，时间为 2026-12-05，反馈已获同意。
+**用户 A（匿名用户）**
 
-**用户 A（匿名，人文社科在读，每周读 30 页以上英文文献）**
-
-原话转述：「词频表里的单词只能看不能查，想确认一个词的意思还得回到正文里重新选中一次。」
+原话转述：「词频表里的单词能不能直接查看翻译，只有英文单词的话总感觉不太方便。」
 
 - 原因：整本词频是一张独立的表，和划词翻译是两套界面，点词没有反应。
 - 改动：词频表每行可点击，点开弹出与划词一致的翻译卡片（词频场景不带上下文，只给通用释义、音标、例句）。
@@ -158,13 +181,13 @@
 
 **用户 B（匿名，同一学院的另一位博士生）**
 
-原话转述：「词频显示的逻辑有点混乱，一两个字母的单词不会被统计，只出现一次的单词也不会，所以我在正文里选中这类词时，词频那栏是空的。」
+原话转述：「（查询了一个非常简单的单词之后）为什么翻译界面没显示词频？（然后我告诉他是因为这个单词太简单，不列入统计范围，对方表示这样逻辑有点混乱）」
 
 - 原因：三项筛选（最短词长、忽略单次词）原本作用在**统计阶段**，被过滤的词根本没进 CSV。
 - 改动：统计先把全部单词写进 CSV，三项设置改为只控制界面是否显示。设置文本一字未改，含义从「不计入」变成「不显示」。
 - 判断：用户说的方案是放宽统计，我改成「统计完整、显示可过滤」，数据完整与界面干净都保住。
 
-两条反馈都在 2026-12-05 提出，当天发布 v0.2.0。
+两条反馈提出后，12-05发布 v0.2.0。
 
 ## 用了什么 AI 工具
 
@@ -182,6 +205,7 @@
 - 作品主页与源码：<https://github.com/klskzyh/zotero-english-assistant>
 - 安装文件下载：<https://github.com/klskzyh/zotero-english-assistant/releases/latest>
 - AI 协作日志：<https://github.com/klskzyh/zotero-english-assistant/blob/main/submission/AI-COLLABORATION-LOG.md>
+- 完整介绍视频（18 分钟）：<https://www.bilibili.com/video/BV17isH6sE4E>
 
 ---
 
@@ -193,15 +217,53 @@
 ![Zotero](https://img.shields.io/badge/Zotero-7.0%20~%2010.x-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+## At a glance
+
+Translation card (right pane, Simplified Chinese mode):
+
+![Translation card](images/card.png)
+
+Simple English mode:
+
+![Simple English mode](images/simple-english.png)
+
+Word book (separate window, cards scale with the window):
+
+![Word book](images/wordbook.png)
+
+Whole-book frequency (right pane):
+
+![Whole-book frequency](images/wordfreq.png)
+
+Partial frequency (right pane; right-click the page box to fill in the current page):
+
+![Partial frequency](images/parts.png)
+
+## Full walkthrough video (18 minutes)
+
+A complete video guide covers installation, API configuration, selection translation, word frequency and the word book:
+
+[How I built a Zotero plugin for reading English literature](https://www.bilibili.com/video/BV17isH6sE4E) — Bilibili, 18 minutes.
+
+The video was recorded on an earlier version; minor interface details differ from 0.2.0, the features and workflow are the same.
+
 ## Who it is for, and what it solves
 
-**Audience:** Chinese-native students and researchers who read English literature every week — dozens of pages per session, a dozen unfamiliar words per page, only three to five of which are worth stopping for.
+**Audience:** Chinese-native students and researchers who read English literature, aiming for both accuracy and speed.
 
-**Problem:** A general dictionary lists every sense of a word and leaves the reader to decide which one the sentence means. Across a whole book a reader also has no way to tell which words matter most. The cost of that judgement often exceeds the cost of looking the word up.
+**Problem:**
 
-**Answer:** select a word and get its meaning *in that sentence*; a whole-book frequency table shows which words are worth learning first; both surfaces collect into a built-in word book.
+1. Specialised literature is dense. A general dictionary or translation tool often cannot give the meaning a word carries *in this passage*, and can mislead the reader.
+2. On meeting an unfamiliar word the first time, it is hard to tell whether it is worth memorising. A word that appears once or twice is not worth the effort; a word that appears a hundred times in the same book repays the effort immediately — but the reader rarely knows this early enough.
+3. Most dictionaries and translation tools answer in Chinese, so reading English forces constant switching between two languages, which itself slows reading down.
 
-**Try it:** install Zotero 7, download `english-assistant.xpi` from [Releases](https://github.com/klskzyh/zotero-english-assistant/releases/latest), then use any OpenAI-compatible provider — or a local Ollama instance, free and keyless.
+**Answer:**
+
+1. Select a word and translate: the plugin sends the paragraph around it together with the paper's abstract and metadata, so the answer fits the passage.
+2. A built-in *word frequency* view counts every word in the whole document and also in any page range the reader selects, presented as its own card; the translation card shows the same counts for the word at hand. The reader can therefore collect the valuable words before starting the book, or on first encounter.
+3. A *Simple English* mode explains the word in the tone used for a young native speaker, with very simple vocabulary and sentences.
+
+**Try it:** install Zotero 7 (any recent version works), download `english-assistant.xpi` from [Releases](https://github.com/klskzyh/zotero-english-assistant/releases/latest) and follow the installation steps below. Use a local Ollama instance (free, no key) or an API key from any major provider — DeepSeek's flash model is what we recommend for speed and cost.
 
 ## What it does
 
@@ -238,6 +300,7 @@ Requires Zotero 7 or newer; developed and tested on Zotero 10.0.6 (Gecko 140).
 ## Contact
 
 - Source and issues: <https://github.com/klskzyh/zotero-english-assistant>
+- Full walkthrough video (18 min, Chinese narration): <https://www.bilibili.com/video/BV17isH6sE4E>
 - AI collaboration log: <https://github.com/klskzyh/zotero-english-assistant/blob/main/submission/AI-COLLABORATION-LOG.md>
 
 ## License and credits

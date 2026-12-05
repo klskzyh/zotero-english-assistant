@@ -3,10 +3,11 @@
 适用于 Zotero 的英文阅读助手插件，功能包含：**划词翻译**、**整本 / 分部词频统计**、**单词本**。
 本文档由klskzyh与DeepSeek共同编辑完成。
 
-![版本](https://img.shields.io/badge/版本-0.1.0--beta.1-orange)
+![版本](https://img.shields.io/badge/版本-0.2.0-orange)
 ![Zotero](https://img.shields.io/badge/Zotero-7.0%20~%2010.x-blue)
 ![许可](https://img.shields.io/badge/许可-MIT-green)
 
+**完整介绍视频（18 分钟）：** [【自制插件】我制作了一款辅助英文文献阅读的 Zotero 插件](https://www.bilibili.com/video/BV17isH6sE4E) —— 从安装、配置 API 到划词翻译、词频、单词本逐项演示。视频录制于较早版本，界面细节与当前 0.2.0 略有差异。
 
 ## 这个插件能做什么
 
